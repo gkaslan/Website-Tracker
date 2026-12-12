@@ -1,71 +1,58 @@
-# Website Tracker
+# Website Health Tracker
 
-A small Flask app I made to look at websites from a few different angles: is it up, how fast is it, how well is it set up, what is it built with, and how popular is it. You type in a link and it gives you a report.
+A small Flask app I maded for checking if a website is working and how fast is it. You are writing some links and it is telling you the situation, the answering time, and some other things like when the SSL certificate is finishing.
 
-I'm still working on it, so some stuff is missing (see the bottom).
+I am still working on it, so some things are missed (look at the bottom).
 
-## How to run it
+## How to working it
 
-You need Python 3 installed.
+You need to getting Python 3.
 
 ```
-git clone https://github.com/gkaslan/website-tracker.git
-cd website-tracker
+git clone https://github.com/YOUR-USERNAME/.git
+cd YOUR-REPO
 pip install -r requirements.txt
 python app.py
 ```
 
-Then open http://127.0.0.1:5000 in your browser. On Windows you can also just double-click `start.bat`, it sets everything up and opens the page for you.
+Then enter to http://127.0.0.1:5000 in your browser. On Windows you can also just clicking two times on `start.bat`, it prepareds everything and opened the page for you.
 
-You can also use the basic check from the terminal:
+You can also using it from terminal if you only wanting the simple control:
 
 ```
 python main.py example.com github.com
 ```
 
-## What's in it
+## What is inside
 
-The site has seven pages.
+The site is having three pages.
 
-**Check** (the main page): paste one link per line. For each one it shows UP, REDIRECT, BLOCKED or DOWN, the status code, how long it took, and a short explanation. I separated BLOCKED from DOWN because some sites return 403 when they don't like bots, and that doesn't mean the site is actually broken.
+**Check** (the main page): paste one link for each line. For every one it showed UP, REDIRECT, BLOCKED or DOWN, the status code, how long it taked, and a short explaining of what is that meaning. I separated BLOCKED from DOWN because some sites returned 403 when they are not liking bots, and that is not meaning the site is really broken.
 
-**Performance**: measures DNS, TCP connect, TLS handshake, time to first byte and total load time. It also looks at page size, compression, redirects, caching, HTTPS, security headers and how many days are left on the SSL certificate, then gives a score out of 100. The score is my own rough system (good = 1 point, warning = half, bad = 0), so don't take it too seriously.
+**Performance analysis**: for one link, it measured DNS, TCP connect, TLS handshake, time to first byte and full loading time. It also looked at page size, compression, redirects, caching, HTTPS, security headers and how many days are staying on the SSL certificate. At the finish it gived a point over 100. The point is just my own simple system (good = 1 point, warning = half, bad = 0), so don't taking it very serious.
 
-**SEO**: basic on-page checks like title, meta description, H1, image alt text, viewport, canonical link, Open Graph tags, and whether `robots.txt`, `sitemap.xml` and `favicon.ico` exist.
-
-**Tech**: guesses what a site is built with (web server, CDN, CMS, JavaScript framework, analytics, fonts) by looking at the response headers and the page source.
-
-**Redirects**: follows redirects one step at a time and shows the URL, status and time of every step. It also catches redirect loops.
-
-**Popularity**: looks up the domain in the [Tranco](https://tranco-list.eu) top 1M list and shows the current rank, the tier, the trend over the last week and a small chart. This is a relative popularity rank, not a visitor count. Nobody publishes free exact visitor numbers for other people's sites, so I didn't want to make those up. Small sites usually won't be in the list at all.
-
-**History**: every check from the main page is saved in `results.csv`. This page shows uptime percentage and average response time for each site, plus the last 20 checks.
+**History**: every control from the main page is saving in `results.csv`. This page showed working percent and middle answering time for each site, plus the last 20 controls.
 
 ## Files
 
-- `main.py` does the basic status check and works on its own in the terminal
-- `analyze.py` does the performance analysis
-- `sitetools.py` has the SEO check, tech detector and redirect tracer
-- `popularity.py` talks to the Tranco API
+- `main.py` is doing the basic status control and working alone in terminal
+- `analyze.py` is doing the performance analysis
 - `app.py` is the Flask app
-- `start.bat` is the Windows launcher
+- `start.bat` is the Windows starter
 
-## Things to know
+## Things for knowing
 
-- Sites behind Cloudflare or similar can block the request. The tool just reports that as BLOCKED, it doesn't try to get around it.
-- The numbers come from one request from my own computer, so they change depending on your connection and the time of day. They are a snapshot, not a real benchmark.
-- The tech detector only guesses. Sites can hide or fake the things it looks for.
-- The SEO check reads the HTML the server sends, so pages that build their content with JavaScript can look emptier than they do in a browser.
-- The Popularity page needs the Tranco service to be online, and it allows only one request per second.
-- It sends only a few requests per check. It's not a load tester and shouldn't be used to spam sites.
-- It's only meant to run locally for now. Before putting it online I need to block requests to local/private addresses, otherwise someone could use it to poke around the server's network.
+- Sites behind Cloudflare or similar can blocking the request. The tool just saying it is BLOCKED, it is not trying to pass around it.
+- The numbers comed from only one request from my own computer, so they are changing depending on your internet and the hour of the day. They are like a photo, not a real test.
+- It sended one request for each control. It is not a load tester and shouldn't using for disturbing sites.
+- It is only meaned to working in local for now. Before putting it online I need closing requests to local/private addresses, or someone can using it for looking inside the server's network.
 
-## Still to do
+## Still for doing
 
-- check if a page contains a certain text
-- save a list of favorite sites
-- automatic checks every few minutes
-- a chart for response times
-- block local addresses and host it somewhere
+- checking if a page is having a certain text
+- saving a list of loved sites
+- automatic controls in every few minutes
+- a graphic for answering times
+- closing local addresses and putting it somewhere
 
-Popularity data from [Tranco](https://tranco-list.eu). Time tracked with [Hackatime](https://hackatime.hackclub.com).
+I counted my time with [Hackatime](https://hackatime.hackclub.com).
